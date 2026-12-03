@@ -1,1 +1,4 @@
-cesichi
+# Exécutables générés par g++ : on ne les versionne pas
+builds/*
+# ... sauf ce fichier vide, qui garde le dossier builds/ dans le dépôt
+!builds/.gitkeep
