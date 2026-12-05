@@ -6,7 +6,7 @@ const std::string NOMS_CHOIX[3] = { "Pierre", "Feuille", "Ciseaux" };
 const int POINTS_POUR_GAGNER = 2;
 
 Chifoumi::Chifoumi(const sf::Font& police)
-    : MiniJeu(police)
+    : MiniJeu(police, "Chifoumi")
 {
     boutons.push_back(Bouton(police, NOMS_CHOIX[0], 235.f, 360.f, 130.f, 50.f));
     boutons.push_back(Bouton(police, NOMS_CHOIX[1], 385.f, 360.f, 130.f, 50.f));
@@ -77,7 +77,7 @@ void Chifoumi::dessiner(sf::RenderWindow& fenetre, sf::Vector2f souris) const
 {
     sf::Color noir(40, 40, 40);
 
-    dessinerTexteCentre(fenetre, police, "Chifoumi", 30, noir, 450.f, 115.f);
+    dessinerTexteCentre(fenetre, police, nom, 30, noir, 450.f, 115.f);
     dessinerTexteCentre(fenetre, police, "Le premier à 2 points gagne", 15, noir, 450.f, 150.f);
 
     dessinerTexteCentre(fenetre, police,

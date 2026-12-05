@@ -8,49 +8,20 @@ Cette version du projet est écrite pour **SFML 3** (3.0 ou plus).
 
 ## Compiler
 
-Il faut `g++` (C++17) et SFML 3. Avec MSYS2, SFML s'installe par
-`pacman -S mingw-w64-ucrt-x86_64-sfml`. Depuis le dossier du projet :
+Il faut `g++` (C++17) et SFML 3. Depuis la racine du projet (sous WSL / Ubuntu) :
 
 ```
-g++ -std=c++17 src/*.cpp -o cesichi -lsfml-graphics -lsfml-window -lsfml-system
+g++ -m64 -std=c++17 -Wall -Wextra -Isrc/includes src/main.cpp src/libs/*.cpp -o builds/cesichi -lsfml-graphics -lsfml-window -lsfml-system
 ```
-
-Ou plus simplement, si `make` est installé :
-
-```
-make
-```
-
-Si SFML n'est pas installée par MSYS2 mais décompressée à la main (par exemple dans `C:/SFML`),
-il faut indiquer son emplacement :
-
-```
-g++ -std=c++17 src/*.cpp -o cesichi -I C:/SFML/include -L C:/SFML/lib -lsfml-graphics -lsfml-window -lsfml-system
-```
-
-et copier les fichiers `.dll` de `C:/SFML/bin` à côté de `cesichi.exe`.
-
-### Vérifier sa version de SFML
-
-SFML 2 et SFML 3 ne sont pas compatibles. Pour savoir laquelle est installée :
-
-- avec MSYS2 : `pacman -Q | grep sfml` affiche le numéro de version ;
-- avec une SFML téléchargée à la main : le numéro est dans le nom du dossier, ou dans
-  `include/SFML/Config.hpp` (ligne `SFML_VERSION_MAJOR`).
-
-Si la compilation affiche des erreurs du type `'class sf::Font' has no member named 'openFromFile'`
-ou des erreurs sur `pollEvent` et `sf::degrees`, c'est que la machine a SFML 2 :
-il faut alors utiliser la variante SFML 2 du projet.
 
 ## Lancer
 
 ```
-./cesichi
+./builds/cesichi
 ```
 
-Le jeu doit être lancé **depuis le dossier du projet**, parce qu'il charge la police
-`assets/police.ttf` avec un chemin relatif. Sous Windows, le plus simple est de le lancer
-depuis le terminal MSYS2 qui a servi à compiler (il trouve les DLL de SFML tout seul).
+Le jeu doit être lancé **depuis la racine du projet**, parce qu'il charge la police
+`assets/police.ttf` avec un chemin relatif.
 
 ## Contrôles
 
@@ -151,25 +122,36 @@ normale du jeu qui décide ensuite d'après les jauges.
 
 | Fichiers | Rôle |
 |---|---|
-| `main.cpp` | charge la police et lance le jeu |
-| `Jeu` | fenêtre, boucle principale, passage d'un écran à l'autre |
+| `src/main.cpp` | charge la police et lance le jeu |
+| `Jeu` | fenêtre, boucle principale, passage d'un écran à l'autre, liste des mini-jeux |
+| `Regles` | les fiches qui décrivent le Tamagotchi : besoins, stades, formes, états, actions |
 | `Creature` | besoins, âge, états, évolution, mort (aucun affichage) |
 | `Besoin` | une jauge qui baisse avec le temps |
 | `Horloge` | mesure du temps et vitesse du jeu |
-| `AffichageCreature` | dessin et animations de la créature |
+| `AffichageCreature` | dessin et animations de la créature (apparence de chaque forme) |
 | `Decor` | ciel, soleil, nuages, sol, arbre |
 | `Interface` | panneau d'informations, jauges, états, boutons d'action |
-| `Bouton` | bouton cliquable |
+| `Bouton`, `Jauge` | composants d'interface préparés une seule fois |
 | `MiniJeu` | classe de base abstraite des mini-jeux |
 | `Chifoumi`, `Morpion` | les deux mini-jeux, qui héritent de `MiniJeu` |
 | `ModeDemo` | panneau de triche |
-| `Outils` | petites fonctions de dessin (texte, rectangle) |
+| `Outils` | petites fonctions (textes, rectangles) |
 | `Parametres.hpp` | toutes les constantes de réglage |
 
-Le diagramme de classes est dans `docs/diagramme_classes.png` (source PlantUML à côté).
+Les `.hpp` sont dans `src/includes/`, les `.cpp` dans `src/libs/`.
+Le diagramme de classes est dans `docs/diagramme_classes.drawio` (à ouvrir avec draw.io).
+
+Deux règles guident le code :
+
+- **mettreAJour() prépare, dessiner() affiche.** Les calculs (états de la créature, textes,
+  positions) sont faits une fois par image ou seulement quand quelque chose change ;
+  les fonctions de dessin ne font plus que dessiner.
+- **Ajouter, pas réécrire.** Un nouveau besoin, stade, état, forme ou action se déclare
+  dans `Regles.hpp` / `Regles.cpp` (et son apparence dans `AffichageCreature.cpp`) ;
+  un nouveau mini-jeu est une classe qui hérite de `MiniJeu`, ajoutée en une ligne dans `Jeu`.
 
 Pour changer l'équilibrage (vitesse des jauges, âges d'évolution, seuils), tout est dans
-`src/Parametres.hpp`.
+`src/includes/Parametres.hpp`.
 
 ## Police
 

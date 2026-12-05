@@ -5,6 +5,8 @@
 #include <SFML/Graphics.hpp>
 
 // Un bouton cliquable : un rectangle avec un texte au milieu.
+// Tout est préparé une seule fois dans le constructeur : au moment de dessiner,
+// il n'y a plus rien à calculer, seulement à choisir le bon fond.
 class Bouton
 {
 public:
@@ -17,10 +19,10 @@ public:
     void dessiner(sf::RenderWindow& fenetre, sf::Vector2f souris) const;
 
 private:
-    const sf::Font& police;
-    std::string libelle;
-    sf::FloatRect zone;             // position et taille du bouton
-    unsigned int tailleTexte;
+    sf::FloatRect zone;                 // position et taille du bouton
+    sf::RectangleShape fond;
+    sf::RectangleShape fondSurvole;     // le même, plus clair
+    sf::Text texte;
 };
 
 #endif

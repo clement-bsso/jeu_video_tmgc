@@ -1,4 +1,6 @@
 #include "Jeu.hpp"
+#include "Chifoumi.hpp"
+#include "Morpion.hpp"
 #include "Outils.hpp"
 #include "Parametres.hpp"
 #include <cmath>
@@ -7,26 +9,41 @@
 const sf::Color NOIR(40, 40, 40);
 const std::size_t LONGUEUR_MAX_NOM = 12;
 
+// Zone dans laquelle la créature se promène
+const float X_MIN_CREATURE = 345.f;
+const float X_MAX_CREATURE = 555.f;
+
 Jeu::Jeu(const sf::Font& police)
     : fenetre(sf::VideoMode({LARGEUR_FENETRE, HAUTEUR_FENETRE}), "Cesichi",
               sf::Style::Titlebar | sf::Style::Close),
       police(police),
       creature("Cesichi"),
-      affichageCreature(police),
+      affichageCreature(police, X_MIN_CREATURE, X_MAX_CREATURE),
       interfaceJeu(police),
       modeDemo(police),
-      chifoumi(police),
-      morpion(police),
       miniJeuEnCours(nullptr),
       ecran(Ecran::TITRE),
       boutonCommencer(police, "Commencer", 375.f, 395.f, 150.f, 45.f),
-      boutonChifoumi(police, "Chifoumi", 290.f, 290.f, 150.f, 50.f),
-      boutonMorpion(police, "Morpion", 460.f, 290.f, 150.f, 50.f),
       boutonAnnuler(police, "Annuler", 375.f, 365.f, 150.f, 40.f),
       boutonRetour(police, "Retour", 375.f, 455.f, 150.f, 45.f),
       boutonRecommencer(police, "Nouvelle partie", 365.f, 225.f, 170.f, 45.f)
 {
     fenetre.setFramerateLimit(60);
+
+    // La liste des mini-jeux. Pour en ajouter un, c'est la seule ligne à écrire ici.
+    miniJeux.push_back(std::make_unique<Chifoumi>(police));
+    miniJeux.push_back(std::make_unique<Morpion>(police));
+
+    // Un bouton par mini-jeu, côte à côte et centrés dans le panneau
+    const float LARGEUR = 150.f;
+    const float ECART = 20.f;
+    float largeurTotale = miniJeux.size() * LARGEUR + (miniJeux.size() - 1) * ECART;
+    float x = LARGEUR_FENETRE / 2.f - largeurTotale / 2.f;
+    for (const std::unique_ptr<MiniJeu>& miniJeu : miniJeux)
+    {
+        boutonsMiniJeux.push_back(Bouton(police, miniJeu->getNom(), x, 290.f, LARGEUR, 50.f));
+        x += LARGEUR + ECART;
+    }
 }
 
 // La boucle principale du jeu
@@ -113,9 +130,7 @@ void Jeu::gererClic(sf::Vector2f souris)
             break;
 
         case Ecran::CHOIX_MINI_JEU:
-            if (boutonChifoumi.contient(souris))     lancerMiniJeu(&chifoumi);
-            else if (boutonMorpion.contient(souris)) lancerMiniJeu(&morpion);
-            else if (boutonAnnuler.contient(souris)) ecran = Ecran::PRINCIPAL;
+            gererClicChoixMiniJeu(souris);
             break;
 
         case Ecran::MINI_JEU:
@@ -144,20 +159,34 @@ void Jeu::gererClicPrincipal(sf::Vector2f souris)
         return;
 
     Action action = interfaceJeu.gererClic(souris);
-    if (action == Action::NOURRIR)
-    {
-        creature.nourrir();
-        affichageCreature.reagir("Miam !");
-    }
-    else if (action == Action::NETTOYER)
-    {
-        creature.nettoyer();
-        affichageCreature.reagir("Toute propre !");
-    }
-    else if (action == Action::JOUER)
+    if (action == Action::AUCUNE)
+        return;
+
+    if (action == Action::JOUER)
     {
         ecran = Ecran::CHOIX_MINI_JEU;
+        return;
     }
+
+    // Les autres actions remplissent un besoin : leur fiche dit lequel et de combien
+    FicheAction fiche = ficheAction(action);
+    creature.ajouterAuBesoin(fiche.besoin, fiche.gain);
+    affichageCreature.reagir(fiche.reaction);
+}
+
+void Jeu::gererClicChoixMiniJeu(sf::Vector2f souris)
+{
+    for (std::size_t i = 0; i < miniJeux.size(); i++)
+    {
+        if (boutonsMiniJeux[i].contient(souris))
+        {
+            lancerMiniJeu(miniJeux[i].get());
+            return;
+        }
+    }
+
+    if (boutonAnnuler.contient(souris))
+        ecran = Ecran::PRINCIPAL;
 }
 
 // ---------------------------------------------------------------------------
@@ -186,29 +215,29 @@ void Jeu::lancerMiniJeu(MiniJeu* miniJeu)
 // Retour au jeu principal : le résultat du mini-jeu fait monter le bonheur
 void Jeu::terminerMiniJeu()
 {
-    Resultat resultat = miniJeuEnCours->getResultat();
+    switch (miniJeuEnCours->getResultat())
+    {
+        case Resultat::VICTOIRE:
+            creature.ajouterAuBesoin(BONHEUR, GAIN_VICTOIRE);
+            affichageCreature.reagir("Bravo, bien joué !");
+            break;
 
-    if (resultat == Resultat::VICTOIRE)
-    {
-        creature.jouer(GAIN_VICTOIRE);
-        affichageCreature.reagir("Bravo, bien joué !");
-    }
-    else if (resultat == Resultat::EGALITE)
-    {
-        creature.jouer(GAIN_EGALITE);
-        affichageCreature.reagir("Match nul, c'était sympa !");
-    }
-    else
-    {
-        creature.jouer(GAIN_DEFAITE);
-        affichageCreature.reagir("J'ai gagné, hi hi !");
+        case Resultat::EGALITE:
+            creature.ajouterAuBesoin(BONHEUR, GAIN_EGALITE);
+            affichageCreature.reagir("Match nul, c'était sympa !");
+            break;
+
+        case Resultat::DEFAITE:
+            creature.ajouterAuBesoin(BONHEUR, GAIN_DEFAITE);
+            affichageCreature.reagir("J'ai gagné, hi hi !");
+            break;
     }
 
     ecran = Ecran::PRINCIPAL;
 }
 
 // ---------------------------------------------------------------------------
-// Mise à jour
+// Mise à jour : toute la logique et toute la préparation du dessin
 // ---------------------------------------------------------------------------
 
 void Jeu::mettreAJour()
@@ -216,42 +245,45 @@ void Jeu::mettreAJour()
     horloge.nouvelleImage();
     float dtReel = horloge.getDtReel();
 
-    // Les animations tournent toujours à vitesse normale
-    decor.mettreAJour(dtReel);
-    interfaceJeu.mettreAJour(dtReel);
-    affichageCreature.mettreAJour(dtReel, creature);
-
     // Le temps de la créature n'avance que sur l'écran principal :
     // il est en pause pendant les mini-jeux et sur les autres écrans.
-    if (ecran != Ecran::PRINCIPAL)
-        return;
-
-    bool aEvolue = creature.mettreAJour(horloge.getDtJeu());
-    if (aEvolue)
+    // Accélérer le temps ne coûte rien de plus : on avance d'un plus grand pas, pas plus souvent.
+    if (ecran == Ecran::PRINCIPAL)
     {
-        affichageCreature.lancerAnimationEvolution();
-        interfaceJeu.afficherMessage("Évolution " + texteForme(creature.getForme()) + " : "
-                                     + creature.getNom() + " devient "
-                                     + texteStade(creature.getStade()) + " !");
+        bool aEvolue = creature.mettreAJour(horloge.getDtJeu());
+        if (aEvolue)
+        {
+            affichageCreature.lancerAnimationEvolution();
+            interfaceJeu.afficherMessage("Évolution " + nomForme(creature.getForme()) + " : "
+                                         + creature.getNom() + " devient "
+                                         + ficheStade(creature.getStade()).nom + " !");
+        }
+
+        if (!creature.estVivante())
+            ecran = Ecran::FIN;
     }
 
-    if (!creature.estVivante())
-        ecran = Ecran::FIN;
+    // L'heure de la journée est la partie décimale de l'âge (âge 3,25 -> un quart de la journée)
+    float heure = creature.getAge() - std::floor(creature.getAge());
+
+    // Les animations tournent toujours à vitesse normale
+    decor.mettreAJour(dtReel, heure);
+    affichageCreature.mettreAJour(dtReel, creature);
+    interfaceJeu.mettreAJour(dtReel, creature);
+    modeDemo.mettreAJour(creature, horloge);
 }
 
 // ---------------------------------------------------------------------------
-// Dessin
+// Dessin : on affiche ce qui a été préparé, dans l'ordre (du fond vers l'avant)
 // ---------------------------------------------------------------------------
 
 void Jeu::dessiner()
 {
     sf::Vector2f souris = fenetre.mapPixelToCoords(sf::Mouse::getPosition(fenetre));
 
-    // L'heure de la journée est la partie décimale de l'âge (âge 3,25 -> un quart de la journée)
-    float heure = creature.getAge() - std::floor(creature.getAge());
-
-    fenetre.clear();
-    decor.dessiner(fenetre, heure);
+    // On efface directement avec la couleur du ciel : l'écran n'est peint qu'une fois
+    fenetre.clear(decor.getCouleurCiel());
+    decor.dessiner(fenetre);
 
     if (ecran == Ecran::TITRE)
     {
@@ -261,8 +293,8 @@ void Jeu::dessiner()
     {
         // La scène reste visible derrière les autres écrans
         affichageCreature.dessiner(fenetre, creature);
-        interfaceJeu.dessiner(fenetre, creature, souris);
-        modeDemo.dessiner(fenetre, creature, horloge, souris);
+        interfaceJeu.dessiner(fenetre, souris);
+        modeDemo.dessiner(fenetre, souris);
 
         if (ecran == Ecran::CHOIX_MINI_JEU) dessinerChoixMiniJeu(souris);
         else if (ecran == Ecran::MINI_JEU)  dessinerMiniJeu(souris);
@@ -271,6 +303,9 @@ void Jeu::dessiner()
 
     fenetre.display();
 }
+
+// Les écrans ci-dessous ne s'affichent qu'à des moments précis et contiennent peu de choses :
+// on les dessine directement, sans préparation, pour garder un code court.
 
 // Assombrit la scène et dessine un panneau clair par-dessus
 void Jeu::dessinerPanneau(float x, float y, float largeur, float hauteur)
@@ -302,8 +337,8 @@ void Jeu::dessinerChoixMiniJeu(sf::Vector2f souris)
 {
     dessinerPanneau(250.f, 190.f, 400.f, 240.f);
     dessinerTexteCentre(fenetre, police, "À quoi veux-tu jouer ?", 22, NOIR, 450.f, 240.f);
-    boutonChifoumi.dessiner(fenetre, souris);
-    boutonMorpion.dessiner(fenetre, souris);
+    for (const Bouton& bouton : boutonsMiniJeux)
+        bouton.dessiner(fenetre, souris);
     boutonAnnuler.dessiner(fenetre, souris);
 }
 
@@ -327,7 +362,7 @@ void Jeu::dessinerEcranFin(sf::Vector2f souris)
     dessinerTexteCentre(fenetre, police, creature.getNom() + " est morte " + cause, 22, NOIR, 450.f, 135.f);
     dessinerTexteCentre(fenetre, police,
                         "Elle a vécu " + enTexte(creature.getAge(), 1) + " jours (stade "
-                        + texteStade(creature.getStade()) + ")",
+                        + ficheStade(creature.getStade()).nom + ")",
                         16, NOIR, 450.f, 180.f);
     boutonRecommencer.dessiner(fenetre, souris);
 }
