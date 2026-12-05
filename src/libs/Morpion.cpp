@@ -16,7 +16,7 @@ const int ALIGNEMENTS[8][3] = {
 };
 
 Morpion::Morpion(const sf::Font& police)
-    : MiniJeu(police)
+    : MiniJeu(police, "Morpion")
 {
     demarrer();
 }
@@ -139,7 +139,7 @@ void Morpion::jouerCreature()
 void Morpion::dessiner(sf::RenderWindow& fenetre, sf::Vector2f souris) const
 {
     sf::Color noir(40, 40, 40);
-    dessinerTexteCentre(fenetre, police, "Morpion", 30, noir, 450.f, 115.f);
+    dessinerTexteCentre(fenetre, police, nom, 30, noir, 450.f, 115.f);
 
     for (int i = 0; i < 9; i++)
     {

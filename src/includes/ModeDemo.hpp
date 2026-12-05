@@ -7,6 +7,25 @@
 #include "Creature.hpp"
 #include "Horloge.hpp"
 
+// Ce que fait un bouton du mode démo
+enum class CommandeDemo
+{
+    MODIFIER_BESOIN,        // ajoute "valeur" au besoin "besoin"
+    FIXER_TOUS_LES_BESOINS, // met tous les besoins à "valeur"
+    MODIFIER_AGE,           // ajoute "valeur" jours
+    RALENTIR, ACCELERER,
+    EVOLUER, REINITIALISER
+};
+
+// Un bouton du panneau, avec la commande qu'il déclenche et ses paramètres
+struct BoutonDemo
+{
+    Bouton bouton;
+    CommandeDemo commande;
+    TypeBesoin besoin;      // utilisé seulement par MODIFIER_BESOIN
+    float valeur;
+};
+
 // Le mode démo (ou "triche") : un panneau de boutons pour tester le jeu rapidement.
 // Il permet d'accélérer le temps, de changer l'âge et les besoins de la créature,
 // et de déclencher tout de suite la prochaine évolution.
@@ -23,15 +42,23 @@ public:
     // Renvoie true si le clic était sur un bouton du panneau
     bool gererClic(sf::Vector2f souris, Creature& creature, Horloge& horloge);
 
-    void dessiner(sf::RenderWindow& fenetre, const Creature& creature,
-                  const Horloge& horloge, sf::Vector2f souris) const;
+    void mettreAJour(const Creature& creature, const Horloge& horloge);    // textes des valeurs
+    void dessiner(sf::RenderWindow& fenetre, sf::Vector2f souris) const;
 
 private:
-    void appliquer(int numeroBouton, Creature& creature, Horloge& horloge);
+    void ajouterLigne(const std::string& texte);
+    void ajouterBouton(const std::string& libelle, float x, float largeur,
+                       CommandeDemo commande, TypeBesoin besoin, float valeur);
+    void appliquer(const BoutonDemo& bouton, Creature& creature, Horloge& horloge);
 
     const sf::Font& police;
     bool actif;
-    std::vector<Bouton> boutons;
+    sf::RectangleShape panneau;
+    sf::Text titre;
+    std::vector<sf::Text> textes;       // texte à gauche de chaque ligne
+    std::vector<BoutonDemo> boutons;
+    int ligneAge;                       // numéros des lignes dont le texte change
+    int ligneVitesse;
 };
 
 #endif

@@ -5,15 +5,21 @@
 #include <SFML/Graphics.hpp>
 #include "Creature.hpp"
 
-// Dessine la créature et gère ses animations.
-// Elle est dessinée uniquement avec des formes simples (ellipses, triangles, traits),
+// Dessine une créature et gère ses animations. Elle ne modifie jamais la créature.
+//
+// La créature est dessinée avec des formes simples (ellipses, triangles, traits),
 // dans un repère local : le point (0, 0) est entre ses pieds et elle regarde vers la droite.
 // Une transformation SFML la place ensuite au bon endroit, à la bonne taille et dans le bon sens.
+//
+// Chaque affichage a sa propre position et sa propre zone de promenade :
+// on pourra plus tard en créer un par compagnon.
 class AffichageCreature
 {
 public:
-    AffichageCreature(const sf::Font& police);
+    AffichageCreature(const sf::Font& police, float xMin, float xMax);
 
+    // Avance les animations et prépare tout ce qui ne dépend pas du dessin lui-même
+    // (couleur, taille, hauteur du saut, bulle de texte).
     void mettreAJour(float dt, const Creature& creature);
     void dessiner(sf::RenderWindow& fenetre, const Creature& creature) const;
 
@@ -22,20 +28,17 @@ public:
     void replacerAuCentre();
 
 private:
-    // Les différentes parties du dessin
-    void dessinerDos(sf::RenderWindow& fenetre, const sf::Transform& repere,
-                     const Creature& creature, sf::Color couleur) const;
-    void dessinerCorps(sf::RenderWindow& fenetre, const sf::Transform& repere,
-                       const Creature& creature, sf::Color couleur) const;
-    void dessinerTete(sf::RenderWindow& fenetre, const sf::Transform& repere,
-                      const Creature& creature, sf::Color couleur) const;
-    void dessinerVisage(sf::RenderWindow& fenetre, const sf::Transform& repere,
-                        const Creature& creature) const;
-    void dessinerBulle(sf::RenderWindow& fenetre, const Creature& creature, float hauteur) const;
-
+    // Préparation (dans mettreAJour)
+    void avancer(float dt, const Creature& creature);
     sf::Color choisirCouleur(const Creature& creature) const;
-    float choisirTaille(Stade stade) const;
     std::string choisirTexteBulle(const Creature& creature) const;
+    void preparerBulle(const Creature& creature);
+
+    // Les différentes parties du dessin
+    void dessinerDos(sf::RenderWindow& fenetre, const sf::Transform& repere, const Creature& creature) const;
+    void dessinerCorps(sf::RenderWindow& fenetre, const sf::Transform& repere, const Creature& creature) const;
+    void dessinerTete(sf::RenderWindow& fenetre, const sf::Transform& repere, const Creature& creature) const;
+    void dessinerVisage(sf::RenderWindow& fenetre, const sf::Transform& repere, const Creature& creature) const;
 
     // Formes de base
     void ellipse(sf::RenderWindow& fenetre, const sf::Transform& repere,
@@ -47,14 +50,23 @@ private:
     void demiDisque(sf::RenderWindow& fenetre, const sf::Transform& repere,
                     float cx, float cy, float rayon, bool versLeBas, sf::Color couleur) const;
 
-    const sf::Font& police;
-    float x;                    // position horizontale de la créature
+    // Position et animations
+    float xMin, xMax;           // zone de promenade
+    float x;                    // position horizontale
     int direction;              // 1 : va vers la droite, -1 : vers la gauche
     bool marche;
     float temps;                // temps écoulé, sert de base à toutes les animations
     float tempsReaction;        // temps restant pour la réaction en cours
     std::string texteReaction;
     float tempsEvolution;       // temps restant pour l'animation d'évolution
+
+    // Préparé dans mettreAJour, utilisé par dessiner
+    sf::Color couleur;
+    float taille;
+    float saut;
+    std::string texteBulleActuel;
+    sf::Text texteBulle;
+    sf::RectangleShape fondBulle;
 };
 
 #endif

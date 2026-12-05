@@ -4,27 +4,14 @@
 #include <string>
 #include <vector>
 #include "Besoin.hpp"
+#include "Regles.hpp"
 
-enum class Stade { BEBE, ADO, ADULTE };
-enum class Forme { FAVORABLE, NEUTRE, DEFAVORABLE };
-enum class CauseMort { AUCUNE, VIEILLESSE, NEGLIGENCE };
-
-// Les états possibles. La créature peut en avoir plusieurs en même temps.
-enum class Etat
-{
-    MORIBONDE, MALADE, AFFAMEE, SALE, TRISTE,
-    EN_PLEINE_FORME, HEUREUSE, REPUE, PROPRE,
-    NORMALE
-};
-
-// Texte à afficher pour un état, un stade ou une forme
-std::string texteEtat(Etat etat);
-std::string texteStade(Stade stade);
-std::string texteForme(Forme forme);
-bool estEtatNegatif(Etat etat);
-
-// La créature : ses besoins, son âge, son stade d'évolution.
+// La créature : ses besoins, son âge, son stade, sa forme et ses états.
 // Cette classe ne contient que la logique du jeu, aucun affichage.
+//
+// Les besoins sont rangés dans un tableau (une case par TypeBesoin) :
+// la classe ne connaît pas "la faim" ou "le bonheur" en particulier,
+// elle fait les mêmes calculs sur tous ses besoins.
 class Creature
 {
 public:
@@ -32,34 +19,30 @@ public:
 
     // Fait avancer le temps de dt secondes. Renvoie true si la créature vient d'évoluer.
     bool mettreAJour(float dt);
-    void reinitialiser();               // redevient un bébé tout neuf
+    void reinitialiser();                           // redevient un bébé tout neuf
 
-    // Actions du joueur
-    void nourrir();
-    void nettoyer();
-    void jouer(float gainBonheur);      // appelée à la fin d'un mini-jeu
+    // Toutes les modifications des besoins passent par la créature,
+    // pour qu'elle puisse recalculer ses états juste après.
+    void ajouterAuBesoin(TypeBesoin type, float quantite);  // actions du joueur, mini-jeux
+    void fixerBesoin(TypeBesoin type, float valeur);        // mode démo
 
-    // États
-    std::vector<Etat> getEtats() const; // du plus grave au moins grave
+    // États, du plus grave au moins grave (le premier sert d'état principal)
+    const std::vector<Etat>& getEtats() const;
     bool aEtat(Etat etat) const;
 
     // Accès aux informations
     const std::string& getNom() const;
-    Besoin& getFaim();
-    Besoin& getProprete();
-    Besoin& getBonheur();
-    const Besoin& getFaim() const;
-    const Besoin& getProprete() const;
-    const Besoin& getBonheur() const;
-    float getAge() const;               // en jours
-    void setAge(float jours);           // utilisé par le mode démo
-    float getAgeProchaineEvolution() const;  // -1 s'il n'y a plus d'évolution
+    const Besoin& getBesoin(TypeBesoin type) const;
+    float getAge() const;                           // en jours
+    void setAge(float jours);                       // utilisé par le mode démo
+    float getAgeProchaineEvolution() const;         // -1 s'il n'y a plus d'évolution
     Stade getStade() const;
     Forme getForme() const;
     bool estVivante() const;
     CauseMort getCauseMort() const;
 
 private:
+    void calculerEtats();
     bool verifierEvolution();
     Forme calculerForme() const;
     void verifierMort(float dt);
@@ -67,15 +50,14 @@ private:
     int compterBesoinsPleins() const;
 
     std::string nom;
-    Besoin faim;                        // 100 = rassasiée, 0 = affamée
-    Besoin proprete;
-    Besoin bonheur;
-    float age;                          // en jours
+    std::vector<Besoin> besoins;                    // besoins[FAIM], besoins[PROPRETE]...
+    std::vector<Etat> etats;                        // recalculés à chaque changement des besoins
+    float age;                                      // en jours
     Stade stade;
     Forme forme;
     bool vivante;
     CauseMort causeMort;
-    float tempsMoribonde;               // secondes passées à la suite dans l'état moribonde
+    float tempsMoribonde;                           // secondes passées à la suite dans l'état moribonde
 };
 
 #endif

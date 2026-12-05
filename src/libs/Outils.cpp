@@ -14,11 +14,25 @@ std::string enTexte(float valeur, int decimales)
     return flux.str();
 }
 
-void dessinerTexte(sf::RenderWindow& fenetre, const sf::Font& police, const std::string& contenu,
-                   unsigned int taille, sf::Color couleur, float x, float y)
+sf::Text creerTexte(const sf::Font& police, const std::string& contenu,
+                    unsigned int taille, sf::Color couleur)
 {
     sf::Text texte(police, utf8(contenu), taille);
     texte.setFillColor(couleur);
+    return texte;
+}
+
+void centrerTexte(sf::Text& texte, float x, float y)
+{
+    sf::FloatRect cadre = texte.getLocalBounds();
+    texte.setOrigin({cadre.position.x + cadre.size.x / 2.f, cadre.position.y + cadre.size.y / 2.f});
+    texte.setPosition({x, y});
+}
+
+void dessinerTexte(sf::RenderWindow& fenetre, const sf::Font& police, const std::string& contenu,
+                   unsigned int taille, sf::Color couleur, float x, float y)
+{
+    sf::Text texte = creerTexte(police, contenu, taille, couleur);
     texte.setPosition({x, y});
     fenetre.draw(texte);
 }
@@ -26,20 +40,9 @@ void dessinerTexte(sf::RenderWindow& fenetre, const sf::Font& police, const std:
 void dessinerTexteCentre(sf::RenderWindow& fenetre, const sf::Font& police, const std::string& contenu,
                          unsigned int taille, sf::Color couleur, float x, float y)
 {
-    sf::Text texte(police, utf8(contenu), taille);
-    texte.setFillColor(couleur);
-
-    // On place l'origine au milieu du texte, puis ce milieu sur le point demandé
-    sf::FloatRect cadre = texte.getLocalBounds();
-    texte.setOrigin({cadre.position.x + cadre.size.x / 2.f, cadre.position.y + cadre.size.y / 2.f});
-    texte.setPosition({x, y});
+    sf::Text texte = creerTexte(police, contenu, taille, couleur);
+    centrerTexte(texte, x, y);
     fenetre.draw(texte);
-}
-
-float largeurTexte(const sf::Font& police, const std::string& contenu, unsigned int taille)
-{
-    sf::Text texte(police, utf8(contenu), taille);
-    return texte.getLocalBounds().size.x;
 }
 
 void dessinerRectangle(sf::RenderWindow& fenetre, float x, float y, float largeur, float hauteur,
