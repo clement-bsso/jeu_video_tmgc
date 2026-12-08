@@ -2,23 +2,14 @@
 #define JEU_HPP
 
 #include <memory>
-#include <string>
 #include <vector>
 #include <SFML/Graphics.hpp>
-#include "Horloge.hpp"
-#include "Decor.hpp"
-#include "Creature.hpp"
-#include "AffichageCreature.hpp"
-#include "Interface.hpp"
-#include "ModeDemo.hpp"
-#include "MiniJeu.hpp"
-#include "Bouton.hpp"
+#include "Partie.hpp"
+#include "Ecran.hpp"
 
-// Les différents écrans du jeu
-enum class Ecran { TITRE, PRINCIPAL, CHOIX_MINI_JEU, MINI_JEU, FIN };
-
-// La classe principale : elle possède la fenêtre et tous les éléments du jeu,
-// et fait tourner la boucle (événements -> mise à jour -> dessin).
+// La classe principale : elle possède la fenêtre et fait tourner la boucle
+// (événements -> mise à jour -> dessin).
+// Tout le reste est délégué à l'écran affiché, sans savoir lequel c'est.
 //
 // Règle suivie partout : mettreAJour() calcule et prépare, dessiner() ne fait qu'afficher.
 class Jeu
@@ -33,48 +24,14 @@ private:
     void mettreAJour();
     void dessiner();
 
-    // Événements
-    void gererTouche(sf::Keyboard::Key touche);
-    void gererSaisieNom(char32_t caractere);
-    void gererClic(sf::Vector2f souris);
-    void gererClicPrincipal(sf::Vector2f souris);
-    void gererClicChoixMiniJeu(sf::Vector2f souris);
-
-    // Changements d'écran
-    void nouvellePartie();
-    void lancerMiniJeu(MiniJeu* miniJeu);
-    void terminerMiniJeu();
-
-    // Dessin des écrans affichés par-dessus la scène
-    void dessinerPanneau(float x, float y, float largeur, float hauteur);
-    void dessinerEcranTitre(sf::Vector2f souris);
-    void dessinerChoixMiniJeu(sf::Vector2f souris);
-    void dessinerMiniJeu(sf::Vector2f souris);
-    void dessinerEcranFin(sf::Vector2f souris);
+    Ecran& ecran();     // l'écran affiché en ce moment
 
     sf::RenderWindow fenetre;
-    const sf::Font& police;
+    Partie partie;
 
-    Horloge horloge;
-    Decor decor;
-    Creature creature;
-    AffichageCreature affichageCreature;
-    Interface interfaceJeu;
-    ModeDemo modeDemo;
-
-    // Tous les mini-jeux, rangés comme des MiniJeu (polymorphisme).
-    // unique_ptr : un pointeur qui libère la mémoire tout seul quand le jeu se ferme.
-    std::vector<std::unique_ptr<MiniJeu>> miniJeux;
-    std::vector<Bouton> boutonsMiniJeux;    // le bouton numéro i lance miniJeux[i]
-    MiniJeu* miniJeuEnCours;                // celui qui est en train d'être joué
-
-    Ecran ecran;
-    std::string nomSaisi;                   // nom tapé sur l'écran titre
-
-    Bouton boutonCommencer;
-    Bouton boutonAnnuler;
-    Bouton boutonRetour;
-    Bouton boutonRecommencer;
+    // Un objet par écran, rangés dans l'ordre de TypeEcran et vus comme des Ecran
+    std::vector<std::unique_ptr<Ecran>> ecrans;
+    TypeEcran ecranActuel;
 };
 
 #endif

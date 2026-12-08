@@ -1,0 +1,499 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Diagramme de classes" id="cesichi-classes-v3">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2579" pageHeight="1248" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titre" value="Cesichi diagramme de classe" style="text;html=1;fontSize=20;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="400" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Jeu" value="Jeu" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="60" y="70" width="190" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Jeu_attr" value="- fenetre : RenderWindow&lt;br&gt;- ecranActuel : TypeEcran" vertex="1" parent="cls_Jeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Jeu_sep" value="" vertex="1" parent="cls_Jeu" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Jeu_meth" value="+ lancer()&lt;br&gt;- gererEvenements()&lt;br&gt;- mettreAJour()&lt;br&gt;- dessiner()&lt;br&gt;- ecran() : Ecran&amp;amp;" vertex="1" parent="cls_Jeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ecran" value="&lt;i&gt;Ecran&lt;/i&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal'&gt;{abstract}&lt;/font&gt;" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="60" y="292" width="190" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ecran_attr" value="# partie : Partie&amp;amp;&lt;br&gt;# type : TypeEcran" vertex="1" parent="cls_Ecran" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="40" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ecran_sep" value="" vertex="1" parent="cls_Ecran" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ecran_meth" value="&lt;i&gt;+ gererClic() : TypeEcran&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ dessiner()&lt;/i&gt;&lt;br&gt;+ gererTouche() : TypeEcran&lt;br&gt;+ gererTexte()&lt;br&gt;+ mettreAJour() : TypeEcran&lt;br&gt;# dessinerPanneau()" vertex="1" parent="cls_Ecran" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="190" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranTitre" value="EcranTitre" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="150" y="522" width="190" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranTitre_attr" value="- nomSaisi : string&lt;br&gt;- boutonCommencer : Bouton" vertex="1" parent="cls_EcranTitre" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranTitre_sep" value="" vertex="1" parent="cls_EcranTitre" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranTitre_meth" value="+ gererClic()&lt;br&gt;+ gererTouche()&lt;br&gt;+ gererTexte()&lt;br&gt;+ dessiner()&lt;br&gt;- commencer()" vertex="1" parent="cls_EcranTitre" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranPrincipal" value="EcranPrincipal" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="150" y="696" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranPrincipal_attr" value="" vertex="1" parent="cls_EcranPrincipal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranPrincipal_sep" value="" vertex="1" parent="cls_EcranPrincipal" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="36" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranPrincipal_meth" value="+ gererClic()&lt;br&gt;+ gererTouche()&lt;br&gt;+ mettreAJour()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_EcranPrincipal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="44" width="190" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranChoixMiniJeu" value="EcranChoixMiniJeu" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="150" y="828" width="231" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranChoixMiniJeu_attr" value="- boutonsMiniJeux : vector&amp;lt;Bouton&amp;gt;&lt;br&gt;- boutonAnnuler : Bouton" vertex="1" parent="cls_EcranChoixMiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="231" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranChoixMiniJeu_sep" value="" vertex="1" parent="cls_EcranChoixMiniJeu" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="231" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranChoixMiniJeu_meth" value="+ gererClic()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_EcranChoixMiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="231" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranMiniJeu" value="EcranMiniJeu" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="150" y="960" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranMiniJeu_attr" value="- boutonRetour : Bouton" vertex="1" parent="cls_EcranMiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranMiniJeu_sep" value="" vertex="1" parent="cls_EcranMiniJeu" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="50" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranMiniJeu_meth" value="+ gererClic()&lt;br&gt;+ dessiner()&lt;br&gt;- appliquerResultat()" vertex="1" parent="cls_EcranMiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="58" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranFin" value="EcranFin" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="150" y="1092" width="194" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranFin_attr" value="- boutonRecommencer : Bouton" vertex="1" parent="cls_EcranFin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="194" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranFin_sep" value="" vertex="1" parent="cls_EcranFin" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="50" width="194" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EcranFin_meth" value="+ gererClic()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_EcranFin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="58" width="194" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Horloge" value="Horloge" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="491" y="552" width="190" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Horloge_attr" value="- dtReel : float&lt;br&gt;- tempsTotal : float&lt;br&gt;- vitesse : float" vertex="1" parent="cls_Horloge" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Horloge_sep" value="" vertex="1" parent="cls_Horloge" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Horloge_meth" value="+ nouvelleImage()&lt;br&gt;+ getDtReel() : float&lt;br&gt;+ getDtJeu() : float&lt;br&gt;+ accelerer()&lt;br&gt;+ ralentir()" vertex="1" parent="cls_Horloge" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Decor" value="Decor" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="726" y="552" width="190" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Decor_attr" value="- couleurCiel : Color&lt;br&gt;- xNuage1, xNuage2 : float" vertex="1" parent="cls_Decor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Decor_sep" value="" vertex="1" parent="cls_Decor" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Decor_meth" value="+ mettreAJour()&lt;br&gt;+ dessiner()&lt;br&gt;+ getCouleurCiel() : Color" vertex="1" parent="cls_Decor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Interface" value="Interface" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="961" y="552" width="225" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Interface_attr" value="- actions : vector&amp;lt;Action&amp;gt;&lt;br&gt;- jauges : vector&amp;lt;Jauge&amp;gt;&lt;br&gt;- boutonsActions : vector&amp;lt;Bouton&amp;gt;" vertex="1" parent="cls_Interface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Interface_sep" value="" vertex="1" parent="cls_Interface" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="225" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Interface_meth" value="+ gererClic() : Action&lt;br&gt;+ afficherMessage()&lt;br&gt;+ mettreAJour()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_Interface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="225" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ModeDemo" value="ModeDemo" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1231" y="552" width="207" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ModeDemo_attr" value="- actif : bool&lt;br&gt;- boutons : vector&amp;lt;BoutonDemo&amp;gt;" vertex="1" parent="cls_ModeDemo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="207" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ModeDemo_sep" value="" vertex="1" parent="cls_ModeDemo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="207" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ModeDemo_meth" value="+ basculer()&lt;br&gt;+ gererClic() : bool&lt;br&gt;+ mettreAJour()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_ModeDemo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="207" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Creature" value="Creature" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1483" y="552" width="194" height="278" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Creature_attr" value="- nom : string&lt;br&gt;- etats : vector&amp;lt;Etat&amp;gt;&lt;br&gt;- age : float&lt;br&gt;- stade : Stade&lt;br&gt;- forme : Forme&lt;br&gt;- vivante : bool" vertex="1" parent="cls_Creature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="194" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Creature_sep" value="" vertex="1" parent="cls_Creature" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="120" width="194" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Creature_meth" value="+ mettreAJour() : bool&lt;br&gt;+ ajouterAuBesoin()&lt;br&gt;+ getEtats()&lt;br&gt;+ getStade() : Stade&lt;br&gt;+ getForme() : Forme&lt;br&gt;+ estVivante() : bool&lt;br&gt;- calculerEtats()&lt;br&gt;- verifierEvolution() : bool&lt;br&gt;- calculerForme() : Forme&lt;br&gt;- verifierMort()" vertex="1" parent="cls_Creature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="128" width="194" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_AffichageCreature" value="AffichageCreature" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1722" y="552" width="207" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_AffichageCreature_attr" value="- temps : float&lt;br&gt;- tempsReaction : float&lt;br&gt;- tempsEvolution : float&lt;br&gt;- saut : float" vertex="1" parent="cls_AffichageCreature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="207" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_AffichageCreature_sep" value="" vertex="1" parent="cls_AffichageCreature" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="92" width="207" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_AffichageCreature_meth" value="+ mettreAJour()&lt;br&gt;+ dessiner()&lt;br&gt;+ reagir()&lt;br&gt;+ lancerAnimationEvolution()&lt;br&gt;+ replacerAuCentre()&lt;br&gt;- choisirTexteBulle() : string" vertex="1" parent="cls_AffichageCreature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="100" width="207" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MiniJeu" value="&lt;i&gt;MiniJeu&lt;/i&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal'&gt;{abstract}&lt;/font&gt;" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1974" y="552" width="190" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MiniJeu_attr" value="# nom : string&lt;br&gt;# termine : bool&lt;br&gt;# resultat : Resultat" vertex="1" parent="cls_MiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="40" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MiniJeu_sep" value="" vertex="1" parent="cls_MiniJeu" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="92" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MiniJeu_meth" value="&lt;i&gt;+ demarrer()&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ gererClic()&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ dessiner()&lt;/i&gt;&lt;br&gt;+ getNom() : string&lt;br&gt;+ estTermine() : bool&lt;br&gt;+ getResultat() : Resultat&lt;br&gt;# terminer()" vertex="1" parent="cls_MiniJeu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="100" width="190" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Partie" value="&lt;font style='font-size:10px;font-weight:normal'&gt;«struct»&lt;/font&gt;&lt;br&gt;Partie" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1232" y="312" width="190" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Partie_attr" value="+ miniJeuEnCours : MiniJeu*" vertex="1" parent="cls_Partie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="40" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Partie_sep" value="" vertex="1" parent="cls_Partie" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Partie_meth" value="+ nouvellePartie(nom)&lt;br&gt;+ mettreAJourScene()&lt;br&gt;+ dessinerScene()" vertex="1" parent="cls_Partie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Besoin" value="Besoin" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1165" y="940" width="194" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Besoin_attr" value="- nom : string&lt;br&gt;- valeur : float&lt;br&gt;- vitesseDegradation : float" vertex="1" parent="cls_Besoin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="194" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Besoin_sep" value="" vertex="1" parent="cls_Besoin" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="194" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Besoin_meth" value="+ mettreAJour()&lt;br&gt;+ ajouter()&lt;br&gt;+ getValeur() : float&lt;br&gt;+ estPresqueVide() : bool&lt;br&gt;+ estPresquePlein() : bool" vertex="1" parent="cls_Besoin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="194" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Promenade" value="Promenade" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1394" y="940" width="190" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Promenade_attr" value="- x : float&lt;br&gt;- direction : int&lt;br&gt;- marche : bool" vertex="1" parent="cls_Promenade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Promenade_sep" value="" vertex="1" parent="cls_Promenade" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Promenade_meth" value="+ avancer()&lt;br&gt;+ replacerAuCentre()&lt;br&gt;+ getX() : float&lt;br&gt;+ getDirection() : int&lt;br&gt;+ estEnMarche() : bool" vertex="1" parent="cls_Promenade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DessinCreature" value="DessinCreature" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1619" y="940" width="190" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DessinCreature_attr" value="- couleur : Color&lt;br&gt;- taille : float&lt;br&gt;- temps : float" vertex="1" parent="cls_DessinCreature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DessinCreature_sep" value="" vertex="1" parent="cls_DessinCreature" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="78" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DessinCreature_meth" value="+ preparer()&lt;br&gt;+ dessiner()&lt;br&gt;+ getTaille() : float&lt;br&gt;- dessinerDos()&lt;br&gt;- dessinerCorps()&lt;br&gt;- dessinerTete()&lt;br&gt;- dessinerVisage()" vertex="1" parent="cls_DessinCreature" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="86" width="190" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Bulle" value="Bulle" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="1844" y="940" width="190" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Bulle_attr" value="- texteActuel : string" vertex="1" parent="cls_Bulle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Bulle_sep" value="" vertex="1" parent="cls_Bulle" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="50" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Bulle_meth" value="+ mettreAJour()&lt;br&gt;+ dessiner()" vertex="1" parent="cls_Bulle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="58" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Chifoumi" value="Chifoumi" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="2104" y="940" width="190" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Chifoumi_attr" value="- scoreJoueur : int&lt;br&gt;- scoreCreature : int" vertex="1" parent="cls_Chifoumi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Chifoumi_sep" value="" vertex="1" parent="cls_Chifoumi" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="64" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Chifoumi_meth" value="+ demarrer()&lt;br&gt;+ gererClic()&lt;br&gt;+ dessiner()&lt;br&gt;- jouerManche()" vertex="1" parent="cls_Chifoumi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="72" width="190" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Morpion" value="Morpion" vertex="1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#000000;swimlaneFillColor=#ffffff;">
+          <mxGeometry x="2329" y="940" width="190" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Morpion_attr" value="- grille : Case[9]" vertex="1" parent="cls_Morpion" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="26" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Morpion_sep" value="" vertex="1" parent="cls_Morpion" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;">
+          <mxGeometry y="50" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Morpion_meth" value="+ demarrer()&lt;br&gt;+ gererClic()&lt;br&gt;+ dessiner()&lt;br&gt;- jouerCreature()" vertex="1" parent="cls_Morpion" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontSize=11;">
+          <mxGeometry y="58" width="190" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;Pour lire le diagramme&lt;/b&gt;&lt;br&gt;◆── composition : la classe possède l'objet&lt;br&gt;──▷ héritage : « est un »&lt;br&gt;──&amp;gt; association : connaît l'objet&lt;br&gt;- - &amp;gt; dépendance : utilise l'objet&lt;br&gt;&lt;i&gt;italique&lt;/i&gt; : classe ou méthode abstraite&lt;br&gt;+ public &amp;nbsp; - privé &amp;nbsp; # protégé&lt;br&gt;&lt;br&gt;&lt;b&gt;Hors classes&lt;/b&gt;&lt;br&gt;Regles.hpp : fiches et énumérations du jeu&lt;br&gt;Formes : espace de noms (ellipse, triangle…)&lt;br&gt;Parametres.hpp : constantes de réglage&lt;br&gt;Bouton, Jauge : composants d'interface" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2219" y="60" width="300" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.6316;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6316;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Jeu" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_1_m" value="5" vertex="1" connectable="0" parent="rel_1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_1_n" value="ecrans" vertex="1" connectable="0" parent="rel_1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=2;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2105;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_EcranTitre" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="598.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2105;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_EcranPrincipal" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="751.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2105;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_EcranChoixMiniJeu" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="883.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2105;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_EcranMiniJeu" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="1015.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2105;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_EcranFin" target="cls_Ecran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="1140.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=open;endSize=10;exitX=1.0;exitY=0.4444;exitDx=0;exitDy=0;entryX=0.0;entryY=0.4839;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Ecran" target="cls_Partie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_7_n" value="partie" vertex="1" connectable="0" parent="rel_7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=2;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Jeu" target="cls_Partie">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1327.0" y="146.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_8_m" value="1" vertex="1" connectable="0" parent="rel_8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.1053;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_Horloge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1252.0" y="466" />
+              <mxPoint x="586.0" y="466" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_9_m" value="1" vertex="1" connectable="0" parent="rel_9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.2368;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_Decor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1277.0" y="488" />
+              <mxPoint x="821.0" y="488" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_10_m" value="1" vertex="1" connectable="0" parent="rel_10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.3684;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_Interface">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1302.0" y="510" />
+              <mxPoint x="1073.5" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_11_m" value="1" vertex="1" connectable="0" parent="rel_11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_ModeDemo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1327.0" y="532" />
+              <mxPoint x="1334.5" y="532" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_12_m" value="1" vertex="1" connectable="0" parent="rel_12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.6316;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_Creature">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1352.0" y="510" />
+              <mxPoint x="1580.0" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_13_m" value="1" vertex="1" connectable="0" parent="rel_13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.7632;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_AffichageCreature">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1377.0" y="488" />
+              <mxPoint x="1825.5" y="488" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_14_m" value="1" vertex="1" connectable="0" parent="rel_14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.8947;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Partie" target="cls_MiniJeu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1402.0" y="466" />
+              <mxPoint x="2069.0" y="466" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_15_m" value="*" vertex="1" connectable="0" parent="rel_15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_15_n" value="miniJeux" vertex="1" connectable="0" parent="rel_15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=2;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=open;endSize=10;dashed=1;exitX=0.0;exitY=0.3093;exitDx=0;exitDy=0;entryX=1.0;entryY=0.2158;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_AffichageCreature" target="cls_Creature">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_16_n" value="lit" vertex="1" connectable="0" parent="rel_16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=2;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.0;exitY=0.8921;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Creature" target="cls_Besoin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1262.0" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_17_m" value="3" vertex="1" connectable="0" parent="rel_17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.0966;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_AffichageCreature" target="cls_Promenade">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1742.0" y="865" />
+              <mxPoint x="1489.0" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_18_m" value="1" vertex="1" connectable="0" parent="rel_18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_AffichageCreature" target="cls_DessinCreature">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1825.5" y="887" />
+              <mxPoint x="1714.0" y="887" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_19_m" value="1" vertex="1" connectable="0" parent="rel_19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.9034;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_AffichageCreature" target="cls_Bulle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1909.0" y="865" />
+              <mxPoint x="1939.0" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_20_m" value="1" vertex="1" connectable="0" parent="rel_20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Chifoumi" target="cls_MiniJeu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2199.0" y="905" />
+              <mxPoint x="2069.0" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=10;fontSize=11;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_Morpion" target="cls_MiniJeu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2424.0" y="905" />
+              <mxPoint x="2069.0" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
