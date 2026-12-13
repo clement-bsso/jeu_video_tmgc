@@ -123,12 +123,19 @@ normale du jeu qui décide ensuite d'après les jauges.
 | Fichiers | Rôle |
 |---|---|
 | `src/main.cpp` | charge la police et lance le jeu |
-| `Jeu` | fenêtre, boucle principale, passage d'un écran à l'autre, liste des mini-jeux |
+| `Jeu` | fenêtre et boucle principale ; transmet tout à l'écran affiché |
+| `Partie` | les objets partagés par les écrans (créature, scène, liste des mini-jeux) |
+| `Ecran` | classe de base abstraite des écrans |
+| `EcranTitre`, `EcranPrincipal`, `EcranChoixMiniJeu`, `EcranMiniJeu`, `EcranFin` | un écran chacun, qui héritent de `Ecran` |
 | `Regles` | les fiches qui décrivent le Tamagotchi : besoins, stades, formes, états, actions |
 | `Creature` | besoins, âge, états, évolution, mort (aucun affichage) |
 | `Besoin` | une jauge qui baisse avec le temps |
 | `Horloge` | mesure du temps et vitesse du jeu |
-| `AffichageCreature` | dessin et animations de la créature (apparence de chaque forme) |
+| `AffichageCreature` | anime la créature en coordonnant `Promenade`, `DessinCreature` et `Bulle` |
+| `Promenade` | position de la créature et sens de marche |
+| `DessinCreature` | dessin du corps (apparence de chaque forme et de chaque stade) |
+| `Bulle` | bulle de texte au-dessus de la créature |
+| `Formes` | formes de base (ellipse, triangle, trait, demi-disque), dans l'espace de noms `Formes` |
 | `Decor` | ciel, soleil, nuages, sol, arbre |
 | `Interface` | panneau d'informations, jauges, états, boutons d'action |
 | `Bouton`, `Jauge` | composants d'interface préparés une seule fois |
@@ -139,7 +146,7 @@ normale du jeu qui décide ensuite d'après les jauges.
 | `Parametres.hpp` | toutes les constantes de réglage |
 
 Les `.hpp` sont dans `src/includes/`, les `.cpp` dans `src/libs/`.
-Le diagramme de classes est dans `docs/diagramme_classes.drawio` (à ouvrir avec draw.io).
+Les diagrammes (classes, séquence, activité) sont dans `docs/`, au format draw.io.
 
 Deux règles guident le code :
 
@@ -147,8 +154,9 @@ Deux règles guident le code :
   positions) sont faits une fois par image ou seulement quand quelque chose change ;
   les fonctions de dessin ne font plus que dessiner.
 - **Ajouter, pas réécrire.** Un nouveau besoin, stade, état, forme ou action se déclare
-  dans `Regles.hpp` / `Regles.cpp` (et son apparence dans `AffichageCreature.cpp`) ;
-  un nouveau mini-jeu est une classe qui hérite de `MiniJeu`, ajoutée en une ligne dans `Jeu`.
+  dans `Regles.hpp` / `Regles.cpp` (et son apparence dans `DessinCreature.cpp`) ;
+  un nouveau mini-jeu est une classe qui hérite de `MiniJeu`, ajoutée en une ligne dans `Partie` ;
+  un nouvel écran est une classe qui hérite de `Ecran`, ajoutée en une ligne dans `Jeu`.
 
 Pour changer l'équilibrage (vitesse des jauges, âges d'évolution, seuils), tout est dans
 `src/includes/Parametres.hpp`.
